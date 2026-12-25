@@ -26,7 +26,7 @@
 
 ## Sobre
 
-Biblioteca Secreta é uma plataforma de recomendação de livros impulsionada por IA. O sistema aprende com os gostos literários do usuário — gêneros favoritos, livros já lidos e humor do momento — e sugere leituras personalizadas via GPT-4o-mini.
+Biblioteca Secreta é uma plataforma de recomendação de livros impulsionada por IA. O sistema aprende com os gostos literários do usuário — gêneros favoritos, livros já lidos e humor do momento — e sugere leituras personalizadas via GPT-6 Luna.
 
 O projeto é **100% serverless**: Next.js App Router com Route Handlers, Neon Postgres como banco de dados e Cloudinary para upload de imagens.
 
@@ -81,7 +81,7 @@ O projeto é **100% serverless**: Next.js App Router com Route Handlers, Neon Po
 | Animações | Framer Motion |
 | Banco de dados | Neon Postgres (`@neondatabase/serverless`) |
 | Autenticação | JWT via `jose` + cookies HTTP-only |
-| IA | OpenAI GPT-4o-mini (JSON mode) |
+| IA | OpenAI GPT-6 Luna (JSON mode) |
 | Busca de livros | Google Books API |
 | Upload de imagens | Cloudinary |
 | Markdown | `react-markdown` + `remark-gfm` |

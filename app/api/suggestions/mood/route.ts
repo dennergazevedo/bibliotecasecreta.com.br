@@ -124,10 +124,11 @@ Retorne APENAS um objeto JSON, sem texto adicional:
   let suggestion: AISuggestion | null = null
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
-      max_tokens: 400
+      max_completion_tokens: 400
     })
     const raw = completion.choices[0]?.message?.content ?? "{}"
     suggestion = JSON.parse(raw) as AISuggestion

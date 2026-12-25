@@ -101,24 +101,27 @@ Livros favoritos do usuário: ${favList}
 Gêneros favoritos: ${genreList}
 Sugestões anteriores (NÃO repita): ${prevList}
 
-Retorne APENAS um array JSON com exatamente 3 objetos, sem texto adicional:
-[
-  {
-    "title": "Título do Livro",
-    "author": "Nome do Autor",
-    "genre": "Gênero",
-    "description": "Breve descrição em português",
-    "published_date": "AAAA"
-  }
-]`
+Retorne APENAS um objeto JSON com a chave "books" contendo exatamente 3 livros, sem texto adicional:
+{
+  "books": [
+    {
+      "title": "Título do Livro",
+      "author": "Nome do Autor",
+      "genre": "Gênero",
+      "description": "Breve descrição em português",
+      "published_date": "AAAA"
+    }
+  ]
+}`
 
   let suggestions: AISuggestion[] = []
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },
-      max_tokens: 800
+      max_completion_tokens: 800
     })
     const raw = completion.choices[0]?.message?.content ?? "{}"
     const parsed = JSON.parse(raw) as { books?: AISuggestion[] } | AISuggestion[]
